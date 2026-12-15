@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Aniversário, Júlia Aires! ✨</title>
+
+  <!-- Fontes: Plus Jakarta Sans (corpo) e Caveat (legendas estilo Polaroid) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Folha de estilos separada -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Biblioteca leve de confetes -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+
+  <!-- Script separado -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- TELA INICIAL -->
+  <section id="intro-screen" aria-label="Tela de abertura do presente">
+    <span class="intro-badge">Uma surpresa especial</span>
+    <h2 class="intro-title">Tem algo feito com carinho esperando por você ✨</h2>
+    <button type="button" class="gift-btn" id="open-gift-btn">
+      Abrir Presentinho misterioso 🎁
+    </button>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container" id="main-content">
+    <header class="hero-header">
+      <h1>Feliz Aniversário, Júlia Aires!!!</h1>
+      <div class="age-highlight" aria-label="20 anos">
+        <span class="age-number">20 ANINHOS</span>
+        <span class="age-sub">EM... </span>
+      </div>
+      <p>
+        Hoje o dia é todo seu. Separei alguns momentos marcantes, uma mensagem em áudio e um pedacinho da nossa história aqui.
+      </p>
+    </header>
+
+    <!-- PLAYER DE ÁUDIO -->
+    <section class="audio-card" aria-label="Mensagem em áudio">
+      <button type="button" class="play-btn" id="play-btn" aria-label="Reproduzir ou pausar áudio">
+        ▶
+      </button>
+
+      <div class="audio-details">
+        <div class="audio-title">Ouça antes de continuar, por gentileza :)</div>
+        <div class="audio-status" id="audio-status">Clique no play DJ</div>
+        <div class="visualizer" id="visualizer" aria-hidden="true">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </div>
+
+      <!-- Troque "audio.mp3" pelo nome exato do seu arquivo de voz -->
+      <audio id="voice-audio" src="audio.mp3" preload="metadata"></audio>
+    </section>
+
+    <!-- COLAGEM DE FOTOS -->
+    <section aria-label="Colagem de fotos">
+      <h2 class="section-heading">Nossos Moments Pro+</h2>
+
+      <div class="collage-grid">
+        <article class="polaroid">
+          <img src="foto1.jpg" alt="Foto 1 de aniversário" />
+          <div class="polaroid-caption">Um dia inesquecível de doido kakak✨</div>
+        </article>
+
+        <article class="polaroid">
+          <img src="foto2.jpg" alt="Foto 2 de aniversário" />
+          <div class="polaroid-caption">Risadas garantidas 😂</div>
+        </article>
+
+        <article class="polaroid">
+          <img src="foto3.jpg" alt="Foto 3 de aniversário" />
+          <div class="polaroid-caption">Parceria de sempre 💖</div>
+        </article>
+
+        <article class="polaroid">
+          <img src="foto4.jpg" alt="Foto 4 de aniversário" />
+          <div class="polaroid-caption">Que venham muitos outros!!!</div>
+        </article>
+
+        <article class="polaroid">
+          <img src="foto5.jpg" alt="Foto 5 de aniversário" />
+          <div class="polaroid-caption">Tem espaço pra mais momentos...</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DEDICATÓRIA DE MÚSICA -->
+    <section class="music-card" aria-label="Música dedicada">
+      <div class="music-icon" aria-hidden="true">💛</div>
+      <div class="music-content">
+        <span class="music-tag">Trilha do dia • Música dedicada =)</span>
+        <h3>Yellow — Coldplay</h3>
+        <p>
+          Dedicando essa pra você... Lembra dela? rsrs Quando me dedicou ela, lembro de você quando escuto. Yellow... só tu mesmo.
+        </p>
+        <a
+          class="music-link"
+          href="https://youtu.be/yKNxeF4KMsY?si=ZXICpTziY5UwxTZP"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ouvir no YouTube ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- MENSAGEM ESCRITA -->
+    <section class="message-card" aria-label="Dedicatória">
+      <h2>Para a minha grande Aires, que é tão especial pra mim...</h2>
+      <p>
+        Fiz esse mero presente, mas espero que você goste de verdade, afinal kakak eu queria te ver hoje porém você tá muito inacessível kakaka bora tá superando isso em 👀.
+        Dentre as brincadeiras, quero que saiba que você pode contar comigo, como acredito que já conta, mas, realmente quero fortalecer isso mais ainda. Nem imagina a importância que tem pra mim, masss, eu sei rsrs, e tento lhe mostrar isso. Nunca deixe de evoluir, e se alguém vim querer te derrubar, estarei aqui pra te ajudar. Te amo (Espero que não seja algo que se canse de ouvir de mim).
+      </p>
+      <p>
+        Que não falte saúde, paz, conquistas e motivos reais para sorrir todos os dias (Sorriso lindo desses não se esconde).
+        Oro por sua vida, e meus mais sinceros:
+      </p>
+      <p class="shout-birthday">FELIZZZZZZZZ ANIVERSÁRIOOOOOOOOOOOOOOOOOOOOOOO!</p>
+      <div class="signature">Com carinho, Paulo ✨</div>
+    </section>
+  </main>
+
+  <!-- MODAL PARA VER A FOTO AMPLIADA -->
+  <div class="photo-modal" id="photo-modal" aria-hidden="true">
+    <div class="photo-modal-backdrop" id="photo-modal-backdrop"></div>
+    <figure class="photo-modal-content">
+      <button type="button" class="photo-modal-close" id="photo-modal-close" aria-label="Fechar foto">✕</button>
+      <img id="modal-img" src="" alt="" />
+      <figcaption class="polaroid-caption" id="modal-caption"></figcaption>
+    </figure>
+  </div>
+
+</body>
+</html>

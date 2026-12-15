@@ -1,0 +1,587 @@
+/* =========================================
+   1. VARIÁVEIS E RESET BÁSICO
+   ========================================= */
+:root {
+  --bg-gradient: linear-gradient(135deg, #0f0c29 0%, #302b63 52%, #24243e 100%);
+  --accent: #ff6b8b;
+  --accent-secondary: #ff8e53;
+  --accent-glow: rgba(255, 107, 139, 0.45);
+  --gold: #ffd166;
+  --gold-glow: rgba(255, 209, 102, 0.35);
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.8);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+}
+
+body::before {
+  top: -80px;
+  left: -80px;
+  background: #ff6b8b;
+}
+
+body::after {
+  bottom: -100px;
+  right: -80px;
+  background: #7b61ff;
+}
+
+/* =========================================
+   2. TELA DE ABERTURA
+   ========================================= */
+#intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--bg-gradient);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  transition: opacity 0.75s ease, visibility 0.75s ease;
+}
+
+#intro-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-badge {
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: #ffd6e0;
+  opacity: 0.85;
+  margin-bottom: 12px;
+}
+
+.intro-title {
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 560px;
+}
+
+.gift-btn {
+  margin-top: 28px;
+  background: linear-gradient(45deg, var(--accent), var(--accent-secondary));
+  border: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 18px 38px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 12px 32px var(--accent-glow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: pulseGlow 2.2s infinite;
+}
+
+.gift-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 16px 38px var(--accent-glow);
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 139, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 22px rgba(255, 107, 139, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 139, 0);
+  }
+}
+
+/* =========================================
+   3. CABEÇALHO E DESTAQUE DOS 20 ANOS
+   ========================================= */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 48px 20px 90px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease 0.25s, transform 0.9s ease 0.25s;
+}
+
+.container.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.hero-header h1 {
+  font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  background: linear-gradient(90deg, #ffffff, #ffb3c6, #ffd8be);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.age-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  margin-bottom: 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 107, 139, 0.22), rgba(255, 209, 102, 0.22));
+  border: 1px solid rgba(255, 209, 102, 0.55);
+  box-shadow: 0 10px 28px rgba(255, 107, 139, 0.25);
+  animation: gentleFloatBadge 3.5s ease-in-out infinite;
+}
+
+.age-number {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--gold);
+  text-shadow: 0 0 16px var(--gold-glow);
+}
+
+.age-sub {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 700;
+  color: #ffe5ec;
+}
+
+@keyframes gentleFloatBadge {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.hero-header p {
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   4. PLAYER DE ÁUDIO
+   ========================================= */
+.audio-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 22px 26px;
+  max-width: 520px;
+  margin: 0 auto 64px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.play-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px var(--accent-glow);
+  transition: transform 0.2s ease;
+}
+
+.play-btn:hover {
+  transform: scale(1.07);
+}
+
+.audio-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.audio-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.audio-status {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.visualizer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+}
+
+.bar {
+  width: 4px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ff9eb5;
+  transition: height 0.25s ease;
+}
+
+.visualizer.is-playing .bar {
+  animation: soundPulse 0.65s ease-in-out infinite alternate;
+}
+
+.visualizer .bar:nth-child(2) { animation-delay: 0.1s; }
+.visualizer .bar:nth-child(3) { animation-delay: 0.2s; }
+.visualizer .bar:nth-child(4) { animation-delay: 0.3s; }
+.visualizer .bar:nth-child(5) { animation-delay: 0.4s; }
+.visualizer .bar:nth-child(6) { animation-delay: 0.25s; }
+.visualizer .bar:nth-child(7) { animation-delay: 0.15s; }
+.visualizer .bar:nth-child(8) { animation-delay: 0.05s; }
+
+@keyframes soundPulse {
+  0% {
+    height: 7px;
+    opacity: 0.65;
+  }
+  100% {
+    height: 25px;
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   5. COLAGEM DE FOTOS (POLAROIDS)
+   ========================================= */
+.section-heading {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 32px;
+  color: #ffe5ec;
+}
+
+.collage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 34px;
+  margin-bottom: 64px;
+}
+
+.polaroid {
+  background: #ffffff;
+  color: #222222;
+  padding: 14px 14px 36px;
+  border-radius: 6px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+  cursor: pointer;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+  animation: gentleFloat 5s ease-in-out infinite;
+  transform: rotate(var(--base-rot, 0deg));
+}
+
+.polaroid:nth-child(odd) {
+  --base-rot: -2.5deg;
+}
+
+.polaroid:nth-child(even) {
+  --base-rot: 2.5deg;
+  animation-delay: -1.8s;
+}
+
+.polaroid:nth-child(3n) {
+  --base-rot: -1.5deg;
+  animation-delay: -3.2s;
+}
+
+.polaroid:hover {
+  animation-play-state: paused;
+  transform: scale(1.06) rotate(0deg) translateY(-6px);
+  z-index: 20;
+  box-shadow: 0 26px 52px rgba(0, 0, 0, 0.58);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 265px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 3px;
+  display: block;
+  background: #ece9f6;
+}
+
+.polaroid-caption {
+  font-family: 'Caveat', cursive;
+  font-size: 1.55rem;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 12px;
+  color: #2b2b2b;
+  line-height: 1.2;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: rotate(var(--base-rot, 0deg)) translateY(0px);
+  }
+  50% {
+    transform: rotate(var(--base-rot, 0deg)) translateY(-6px);
+  }
+}
+
+/* =========================================
+   6. MÚSICA DEDICADA
+   ========================================= */
+.music-card {
+  background: linear-gradient(135deg, rgba(255, 209, 102, 0.14), rgba(255, 107, 139, 0.1));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  border-radius: 26px;
+  padding: 28px 30px;
+  max-width: 740px;
+  margin: 0 auto 40px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.music-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: rgba(255, 209, 102, 0.18);
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  display: grid;
+  place-items: center;
+  font-size: 1.9rem;
+  flex-shrink: 0;
+}
+
+.music-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.music-content h3 {
+  font-size: 1.35rem;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.music-content p {
+  color: var(--text-muted);
+  line-height: 1.65;
+  font-size: 0.98rem;
+  margin-bottom: 16px;
+}
+
+.music-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #1b1734;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 20px rgba(255, 209, 102, 0.25);
+}
+
+.music-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(255, 209, 102, 0.4);
+}
+
+/* =========================================
+   7. CARTA / DEDICATÓRIA FINAL
+   ========================================= */
+.message-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 26px;
+  padding: 36px 32px;
+  max-width: 740px;
+  margin: 0 auto;
+  line-height: 1.85;
+  font-size: 1.06rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.message-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  color: #ff9eb5;
+}
+
+.message-card p + p {
+  margin-top: 14px;
+}
+
+.shout-birthday {
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+  word-break: break-word;
+}
+
+.signature {
+  margin-top: 24px;
+  text-align: right;
+  font-weight: 700;
+  color: #ffd8be;
+}
+
+/* =========================================
+   8. MODAL DE FOTO AMPLIADA
+   ========================================= */
+.photo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.photo-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.photo-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 6, 22, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.photo-modal-content {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  color: #222222;
+  padding: 16px 16px 28px;
+  border-radius: 10px;
+  max-width: min(92vw, 540px);
+  width: 100%;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  transform: scale(0.92);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-modal.is-open .photo-modal-content {
+  transform: scale(1);
+}
+
+.photo-modal-content img {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  border-radius: 4px;
+  display: block;
+  background: #141224;
+}
+
+.photo-modal-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 600px) {
+  .music-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 20px;
+  }
+
+  .audio-card {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .message-card {
+    padding: 26px 20px;
+  }
+}
